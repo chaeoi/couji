@@ -4,8 +4,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>老乡鸡餐券智能凑单计算器 - 30元倍数免自费神器</title>
-  <meta name="description" content="老乡鸡餐券凑单计算器：支持30的倍数（30、60、90、120元等），根据鸡蛋8元、大米38元、咸鸭蛋3元、可乐4元，智能一键计算完美凑满、0元自费的搭配方案。">
+  <title>鸡券计算器</title>
+  <meta name="description" content="鸡券计算器：按 30 元倍数餐券自动计算刚好花完的商品搭配。">
   <style>
     :root {
       --primary: #15803d;
@@ -13,19 +13,17 @@
       --primary-light: #f0fdf4;
       --primary-border: #86efac;
       --accent: #ea580c;
-      --accent-light: #fff7ed;
-      --accent-border: #fed7aa;
-      --bg: #f1f5f9;
+      --bg: #f8fafc;
       --card-bg: #ffffff;
       --text-main: #0f172a;
-      --text-muted: #475569;
-      --border-color: #cbd5e1;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08);
-      --shadow-md: 0 4px 8px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
-      --shadow-lg: 0 10px 18px -3px rgba(0, 0, 0, 0.15);
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     }
 
     * {
@@ -40,66 +38,33 @@
       background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.5;
-      padding-bottom: 50px;
+      padding-bottom: 40px;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 800px;
       margin: 0 auto;
-      padding: 16px 12px;
+      padding: 16px 14px;
     }
 
     /* Header */
     header {
-      background: linear-gradient(135deg, #14532d 0%, #15803d 60%, #16a34a 100%);
+      background: #15803d;
       color: white;
       border-radius: var(--radius-lg);
-      padding: 22px 18px;
+      padding: 18px 20px;
       margin-bottom: 14px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
-    }
-    header::after {
-      content: "🍗";
-      position: absolute;
-      right: 12px;
-      bottom: -16px;
-      font-size: 86px;
-      opacity: 0.18;
-      pointer-events: none;
-    }
-    .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(6px);
-      padding: 4px 12px;
-      border-radius: 9999px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .header-badge .dot {
-      width: 8px;
-      height: 8px;
-      background-color: #4ade80;
-      border-radius: 50%;
-      display: inline-block;
-      box-shadow: 0 0 8px #4ade80;
+      box-shadow: var(--shadow-sm);
     }
     header h1 {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 6px;
-      line-height: 1.25;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
     }
     header p {
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.95);
-      line-height: 1.45;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
     }
 
     /* Price Bar */
@@ -111,7 +76,7 @@
     }
     .price-pill {
       background: var(--card-bg);
-      border: 1.5px solid var(--border-color);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
       padding: 8px 4px;
       text-align: center;
@@ -122,13 +87,13 @@
       justify-content: center;
     }
     .price-pill .icon {
-      font-size: 22px;
+      font-size: 20px;
       margin-bottom: 2px;
     }
     .price-pill .name {
-      font-size: 12.5px;
-      color: var(--text-main);
-      font-weight: 700;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
     }
     .price-pill .val {
       font-size: 15px;
@@ -140,20 +105,20 @@
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: #cbd5e1;
+      background: #e2e8f0;
       border-radius: var(--radius-md);
-      padding: 4px;
+      padding: 3px;
       margin-bottom: 14px;
       gap: 3px;
     }
     .tab-btn {
       border: none;
       background: transparent;
-      padding: 10px 2px;
+      padding: 9px 2px;
       border-radius: var(--radius-sm);
       font-size: 13px;
       font-weight: 700;
-      color: #334155;
+      color: var(--text-muted);
       cursor: pointer;
       text-align: center;
       white-space: nowrap;
@@ -176,15 +141,15 @@
     /* Card */
     .card {
       background: var(--card-bg);
-      border: 1.5px solid var(--border-color);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
       padding: 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
     }
     .card-title {
-      font-size: 15.5px;
-      font-weight: 800;
+      font-size: 15px;
+      font-weight: 700;
       color: var(--text-main);
       margin-bottom: 12px;
       display: flex;
@@ -193,25 +158,25 @@
     }
 
     /* Presets */
-    .presets-label {
-      font-size: 13px;
-      font-weight: 700;
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 8px;
     }
     .preset-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-      gap: 7px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
     }
     .preset-btn {
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid var(--border-color);
       background: white;
       border-radius: var(--radius-sm);
-      padding: 8px 2px;
-      font-size: 14px;
-      font-weight: 800;
+      padding: 7px 2px;
+      font-size: 13.5px;
+      font-weight: 700;
       color: var(--text-main);
       cursor: pointer;
       text-align: center;
@@ -221,7 +186,7 @@
       display: block;
       font-size: 11px;
       font-weight: 500;
-      color: #64748b;
+      color: var(--text-muted);
       margin-top: 1px;
     }
     .preset-btn:hover {
@@ -232,11 +197,10 @@
       border-color: var(--primary);
       background: var(--primary-light);
       color: var(--primary);
-      box-shadow: 0 0 0 1.5px var(--primary);
     }
     .preset-btn.active .sub {
       color: var(--primary);
-      font-weight: 700;
+      font-weight: 600;
     }
 
     /* Custom Input Row */
@@ -249,33 +213,31 @@
     }
     .stepper-btn {
       width: 40px;
-      height: 42px;
-      border: 1.5px solid var(--border-color);
+      height: 40px;
+      border: 1px solid var(--border-color);
       background: #f8fafc;
       border-radius: var(--radius-sm);
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--text-main);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
       flex-shrink: 0;
     }
     .stepper-btn:hover {
-      background: #e2e8f0;
-      border-color: #94a3b8;
+      background: #f1f5f9;
     }
     .input-field {
       flex: 1;
       min-width: 60px;
-      height: 42px;
-      border: 1.5px solid var(--border-color);
+      height: 40px;
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
       padding: 0 8px;
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-main);
       text-align: center;
       outline: none;
@@ -283,11 +245,10 @@
     }
     .input-field:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px var(--primary-border);
     }
     .calc-primary-btn {
-      height: 42px;
-      padding: 0 12px;
+      height: 40px;
+      padding: 0 14px;
       background: var(--primary);
       color: white;
       border: none;
@@ -307,22 +268,20 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 6px;
     }
     .filter-chip {
       background: white;
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid var(--border-color);
       border-radius: 9999px;
-      padding: 5px 11px;
+      padding: 4px 10px;
       font-size: 12px;
-      font-weight: 700;
-      color: #334155;
+      font-weight: 600;
+      color: var(--text-muted);
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .filter-chip:hover {
-      background: #f1f5f9;
-      border-color: #94a3b8;
+      background: #f8fafc;
     }
     .filter-chip.active {
       background: #0f172a;
@@ -334,42 +293,40 @@
     .solution-count {
       font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 4px;
-      font-weight: 500;
     }
     .solution-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     .solution-card {
       background: white;
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 12px 14px;
       box-shadow: var(--shadow-sm);
-      position: relative;
     }
     .solution-card.highlight {
-      border: 2px solid var(--primary);
-      background: #ffffff;
+      border-color: var(--primary-border);
+      background: #fafdfb;
     }
     .solution-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed #e2e8f0;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-color);
     }
     .solution-title {
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--text-main);
       display: flex;
       align-items: center;
@@ -377,38 +334,36 @@
     }
     .badge-tag {
       font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 9999px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
       background: #f1f5f9;
-      color: #334155;
+      color: #475569;
     }
     .badge-tag.rec {
       background: #dcfce7;
       color: #15803d;
-      border: 1px solid #86efac;
     }
     .badge-tag.fewest {
       background: #ffedd5;
       color: #c2410c;
-      border: 1px solid #fed7aa;
     }
     .solution-price {
-      font-size: 18px;
-      font-weight: 900;
+      font-size: 16px;
+      font-weight: 800;
       color: var(--primary);
     }
     .solution-items-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
     .item-block {
       background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
+      border: 1px solid #f1f5f9;
       border-radius: var(--radius-sm);
-      padding: 6px 10px;
+      padding: 5px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -417,31 +372,26 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #0f172a;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
     }
     .item-block .qty {
-      font-size: 14px;
-      font-weight: 900;
+      font-size: 13.5px;
+      font-weight: 800;
       color: var(--accent);
     }
     .item-block .subtotal {
       font-size: 11px;
-      color: #64748b;
-      font-weight: 600;
+      color: var(--text-muted);
     }
 
     .solution-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #f8fafc;
-      border: 1px solid #f1f5f9;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
       font-size: 12px;
-      color: #334155;
+      color: var(--text-muted);
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -451,11 +401,11 @@
     }
     .action-btn {
       background: white;
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
-      padding: 5px 10px;
+      padding: 4px 9px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       color: var(--text-main);
       display: inline-flex;
@@ -463,8 +413,7 @@
       gap: 4px;
     }
     .action-btn:hover {
-      background: #f1f5f9;
-      border-color: #94a3b8;
+      background: #f8fafc;
     }
     .action-btn.primary {
       background: var(--primary);
@@ -475,29 +424,28 @@
       background: var(--primary-hover);
     }
 
-    /* Interactive Cart Tab */
+    /* Cart Tab */
     .cart-summary {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      background: #0f172a;
       color: white;
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 14px;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-sm);
     }
     .summary-stats {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .summary-label {
       font-size: 12px;
       color: #94a3b8;
-      font-weight: 600;
     }
     .summary-total {
-      font-size: 32px;
-      font-weight: 900;
+      font-size: 28px;
+      font-weight: 800;
       color: #38bdf8;
       line-height: 1;
       margin-top: 4px;
@@ -506,43 +454,40 @@
       text-align: right;
     }
     .summary-tickets .tickets-val {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 17px;
+      font-weight: 700;
       color: #4ade80;
     }
 
     .status-alert {
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-top: 10px;
-      font-size: 13.5px;
-      line-height: 1.45;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.4;
     }
     .status-alert.perfect {
-      background: rgba(74, 222, 128, 0.16);
-      border: 1px solid rgba(74, 222, 128, 0.4);
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.3);
       color: #86efac;
     }
     .status-alert.need-more {
-      background: rgba(251, 146, 60, 0.16);
-      border: 1px solid rgba(251, 146, 60, 0.4);
+      background: rgba(251, 146, 60, 0.12);
+      border: 1px solid rgba(251, 146, 60, 0.3);
       color: #fdba74;
     }
 
     .gap-box {
-      margin-top: 12px;
-      background: rgba(255, 255, 255, 0.08);
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.06);
       border-radius: var(--radius-sm);
-      padding: 12px;
+      padding: 10px;
     }
     .gap-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #f1f5f9;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 6px;
     }
     .gap-combos {
       display: flex;
@@ -553,31 +498,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px 8px;
       border-radius: var(--radius-sm);
-      font-size: 13px;
+      font-size: 12.5px;
     }
     .gap-add-btn {
       background: #22c55e;
       border: none;
       color: white;
-      padding: 4px 10px;
+      padding: 3px 8px;
       border-radius: 9999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-    }
-    .gap-add-btn:hover {
-      background: #16a34a;
     }
 
     .cart-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
     @media (min-width: 600px) {
       .cart-grid {
@@ -586,9 +527,9 @@
     }
     .cart-item-card {
       background: white;
-      border: 1.5px solid var(--border-color);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -600,39 +541,39 @@
       gap: 10px;
     }
     .cart-item-icon {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       background: #f8fafc;
       border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
       border: 1px solid var(--border-color);
     }
     .cart-item-name {
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--text-main);
     }
     .cart-item-price {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 600;
     }
     .cart-counter {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .count-btn {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid var(--border-color);
       background: #f8fafc;
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -644,13 +585,10 @@
       border-color: var(--primary);
       color: white;
     }
-    .count-btn.plus:hover {
-      background: var(--primary-hover);
-    }
     .count-value {
-      font-size: 16px;
-      font-weight: 800;
-      width: 28px;
+      font-size: 15px;
+      font-weight: 700;
+      width: 26px;
       text-align: center;
     }
 
@@ -665,21 +603,20 @@
       text-align: left;
     }
     .ref-table th, .ref-table td {
-      padding: 10px 10px;
+      padding: 9px 8px;
       border-bottom: 1px solid var(--border-color);
     }
     .ref-table th {
       background: #f8fafc;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-muted);
     }
     .ref-table tr:hover td {
       background: #f8fafc;
     }
     .ref-badge {
-      font-weight: 800;
+      font-weight: 700;
       color: var(--primary);
-      font-size: 14px;
     }
 
     /* Settings Tab */
@@ -687,7 +624,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border-color);
     }
     .setting-item:last-child {
@@ -699,13 +636,13 @@
       gap: 10px;
     }
     .setting-input {
-      width: 78px;
-      height: 36px;
-      border: 1.5px solid var(--border-color);
+      width: 72px;
+      height: 34px;
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
       text-align: center;
-      font-weight: 800;
-      font-size: 14px;
+      font-weight: 700;
+      font-size: 13px;
       outline: none;
     }
     .setting-input:focus {
@@ -720,14 +657,14 @@
       transform: translateX(-50%) translateY(100px);
       background: #0f172a;
       color: white;
-      padding: 10px 22px;
+      padding: 8px 18px;
       border-radius: 9999px;
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
       box-shadow: var(--shadow-lg);
       z-index: 999;
       opacity: 0;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.25s ease;
       pointer-events: none;
     }
     .toast.show {
@@ -737,12 +674,9 @@
 
     .empty-state {
       text-align: center;
-      padding: 36px 16px;
+      padding: 30px 16px;
       color: var(--text-muted);
-    }
-    .empty-state .icon {
-      font-size: 42px;
-      margin-bottom: 8px;
+      font-size: 13px;
     }
 
     #confetti-canvas {
@@ -754,122 +688,94 @@
       pointer-events: none;
       z-index: 1000;
     }
-
-    footer {
-      text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      margin-top: 24px;
-      padding: 0 10px;
-      line-height: 1.6;
-    }
   </style>
 </head>
 <body>
   <canvas id="confetti-canvas"></canvas>
 
   <div class="container">
-    <!-- Header -->
     <header>
-      <div class="header-badge">
-        <span class="dot"></span> 老乡鸡餐券专算 · 30元倍数免单
-      </div>
-      <h1>老乡鸡餐券智能凑单计算器</h1>
-      <p>餐券面值 30 元及其倍数（30、60、90、120...）。输入券额智能计算完美刚好 0 元自费的最佳组合，或在店内收银台边选边算实时补单！</p>
+      <h1>鸡券计算器</h1>
+      <p>餐券面值以 30 为倍数，自动计算刚好花完的组合</p>
     </header>
 
-    <!-- Commodity Price Bar -->
-    <div class="price-strip" id="price-strip">
-      <!-- Generated by JS -->
-    </div>
+    <div class="price-strip" id="price-strip"></div>
 
-    <!-- Navigation Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" data-tab="tab-auto" onclick="switchTab('tab-auto', this)">🎯 智能凑单</button>
-      <button class="tab-btn" data-tab="tab-cart" onclick="switchTab('tab-cart', this)">🛒 自选计算</button>
-      <button class="tab-btn" data-tab="tab-ref" onclick="switchTab('tab-ref', this)">📋 经典速查</button>
-      <button class="tab-btn" data-tab="tab-settings" onclick="switchTab('tab-settings', this)">⚙️ 单价设置</button>
+      <button class="tab-btn active" data-tab="tab-auto" onclick="switchTab('tab-auto', this)">自动凑单</button>
+      <button class="tab-btn" data-tab="tab-cart" onclick="switchTab('tab-cart', this)">选购计算</button>
+      <button class="tab-btn" data-tab="tab-ref" onclick="switchTab('tab-ref', this)">常用速查</button>
+      <button class="tab-btn" data-tab="tab-settings" onclick="switchTab('tab-settings', this)">价格设置</button>
     </div>
 
     <!-- TAB 1: Auto Solver -->
     <div id="tab-auto" class="tab-pane active">
       <div class="card">
         <div class="card-title">
-          <span>🎫 选择或输入餐券总额</span>
+          <span>餐券金额</span>
           <span style="font-size:12px; font-weight:normal; color:var(--text-muted);">需为 30 的倍数</span>
         </div>
 
-        <div class="presets-label">快捷面额选择：</div>
+        <div class="section-label">快捷面额：</div>
         <div class="preset-grid" id="preset-grid">
-          <button class="preset-btn active" onclick="selectPreset(30)">¥30<span class="sub">1张券</span></button>
-          <button class="preset-btn" onclick="selectPreset(60)">¥60<span class="sub">2张券</span></button>
-          <button class="preset-btn" onclick="selectPreset(90)">¥90<span class="sub">3张券</span></button>
-          <button class="preset-btn" onclick="selectPreset(120)">¥120<span class="sub">4张券</span></button>
-          <button class="preset-btn" onclick="selectPreset(150)">¥150<span class="sub">5张券</span></button>
-          <button class="preset-btn" onclick="selectPreset(180)">¥180<span class="sub">6张券</span></button>
-          <button class="preset-btn" onclick="selectPreset(210)">¥210<span class="sub">7张券</span></button>
-          <button class="preset-btn" onclick="selectPreset(240)">¥240<span class="sub">8张券</span></button>
-          <button class="preset-btn" onclick="selectPreset(300)">¥300<span class="sub">10张券</span></button>
+          <button class="preset-btn active" onclick="selectPreset(30)">¥30<span class="sub">1张</span></button>
+          <button class="preset-btn" onclick="selectPreset(60)">¥60<span class="sub">2张</span></button>
+          <button class="preset-btn" onclick="selectPreset(90)">¥90<span class="sub">3张</span></button>
+          <button class="preset-btn" onclick="selectPreset(120)">¥120<span class="sub">4张</span></button>
+          <button class="preset-btn" onclick="selectPreset(150)">¥150<span class="sub">5张</span></button>
+          <button class="preset-btn" onclick="selectPreset(180)">¥180<span class="sub">6张</span></button>
+          <button class="preset-btn" onclick="selectPreset(210)">¥210<span class="sub">7张</span></button>
+          <button class="preset-btn" onclick="selectPreset(240)">¥240<span class="sub">8张</span></button>
+          <button class="preset-btn" onclick="selectPreset(300)">¥300<span class="sub">10张</span></button>
         </div>
 
         <div class="custom-row">
-          <button class="stepper-btn" onclick="adjustAmount(-30)" title="减30元">-30</button>
-          <input type="number" id="target-amount-input" class="input-field" value="30" step="30" min="30" placeholder="目标金额" oninput="onCustomAmountChange()">
-          <button class="stepper-btn" onclick="adjustAmount(30)" title="加30元">+30</button>
+          <button class="stepper-btn" onclick="adjustAmount(-30)" title="减30">-30</button>
+          <input type="number" id="target-amount-input" class="input-field" value="30" step="30" min="30" oninput="onCustomAmountChange()">
+          <button class="stepper-btn" onclick="adjustAmount(30)" title="加30">+30</button>
           <button class="calc-primary-btn" onclick="runCalculation()">重新计算</button>
         </div>
 
-        <!-- Filter Chips -->
-        <div class="presets-label" style="margin-top: 14px;">搭配偏好筛选：</div>
+        <div class="section-label" style="margin-top: 10px;">排序偏好：</div>
         <div class="filter-group" id="filter-group">
-          <button class="filter-chip active" onclick="setFilter('all', this)">🌟 全能推荐</button>
-          <button class="filter-chip" onclick="setFilter('fewest', this)">📦 件数最少 (好拿提)</button>
-          <button class="filter-chip" onclick="setFilter('rice', this)">🍚 必须有大米</button>
-          <button class="filter-chip" onclick="setFilter('egg', this)">🥚 必须有鸡蛋</button>
-          <button class="filter-chip" onclick="setFilter('snack', this)">🥤 零食饮料党</button>
-          <button class="filter-chip" onclick="setFilter('most', this)">🎒 件数最多</button>
+          <button class="filter-chip active" onclick="setFilter('all', this)">推荐搭配</button>
+          <button class="filter-chip" onclick="setFilter('fewest', this)">件数最少</button>
+          <button class="filter-chip" onclick="setFilter('rice', this)">含大米</button>
+          <button class="filter-chip" onclick="setFilter('egg', this)">含鸡蛋</button>
+          <button class="filter-chip" onclick="setFilter('snack', this)">不含大米</button>
+          <button class="filter-chip" onclick="setFilter('most', this)">件数最多</button>
         </div>
       </div>
 
-      <!-- Results Display -->
       <div class="solution-count" id="solution-summary">
-        <span>正在计算推荐搭配...</span>
+        <span>正在计算组合...</span>
       </div>
 
-      <div class="solution-list" id="solution-container">
-        <!-- Rendered by JS -->
-      </div>
+      <div class="solution-list" id="solution-container"></div>
     </div>
 
-    <!-- TAB 2: Interactive Cart -->
+    <!-- TAB 2: Cart -->
     <div id="tab-cart" class="tab-pane">
-      <!-- Live Summary Banner -->
       <div class="cart-summary">
         <div class="summary-stats">
           <div>
-            <div class="summary-label">当前选购总价</div>
+            <div class="summary-label">选购总额</div>
             <div class="summary-total" id="cart-total-display">¥0</div>
           </div>
           <div class="summary-tickets">
-            <div class="summary-label">餐券抵扣</div>
-            <div class="tickets-val" id="cart-ticket-display">0 张券 (¥0)</div>
+            <div class="summary-label">用券抵扣</div>
+            <div class="tickets-val" id="cart-ticket-display">0 张 (¥0)</div>
           </div>
         </div>
 
-        <!-- Dynamic Status / Gap Filler -->
-        <div id="cart-status-box">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="cart-status-box"></div>
       </div>
 
-      <!-- Item Steppers Grid -->
-      <div class="cart-grid" id="cart-items-grid">
-        <!-- Rendered by JS -->
-      </div>
+      <div class="cart-grid" id="cart-items-grid"></div>
 
-      <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px;">
-        <button class="action-btn" onclick="clearCart()">🗑️ 一键清空</button>
-        <button class="action-btn primary" onclick="copyCartText()">📋 复制购物单</button>
+      <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px;">
+        <button class="action-btn" onclick="clearCart()">清空</button>
+        <button class="action-btn primary" onclick="copyCartText()">复制清单</button>
       </div>
     </div>
 
@@ -877,22 +783,20 @@
     <div id="tab-ref" class="tab-pane">
       <div class="card">
         <div class="card-title">
-          <span>📋 常用餐券面额 · 经典最优搭配速查</span>
-          <span style="font-size:12px; color:var(--text-muted);">均为 0 元自费完美方案</span>
+          <span>常用面额速查</span>
+          <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">件数最少组合</span>
         </div>
         <div class="ref-table-wrap">
           <table class="ref-table">
             <thead>
               <tr>
-                <th>餐券额度</th>
-                <th>最优搭配组合 (件数最少)</th>
-                <th>总件数</th>
+                <th>面额</th>
+                <th>搭配</th>
+                <th>件数</th>
                 <th>操作</th>
               </tr>
             </thead>
-            <tbody id="ref-table-body">
-              <!-- Rendered by JS -->
-            </tbody>
+            <tbody id="ref-table-body"></tbody>
           </table>
         </div>
       </div>
@@ -902,40 +806,31 @@
     <div id="tab-settings" class="tab-pane">
       <div class="card">
         <div class="card-title">
-          <span>⚙️ 商品单价配置</span>
-          <button class="action-btn" onclick="resetToDefaults()">恢复默认配置</button>
+          <span>商品价格设置</span>
+          <button class="action-btn" onclick="resetToDefaults()">恢复默认</button>
         </div>
-        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
-          如门店价格变动或有新品，可直接在此调整。修改将实时生效并保存在本地浏览器中。
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+          单价如有变动可在此调整，自动保存在浏览器本地。
         </p>
 
-        <div id="settings-items-list">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="settings-items-list"></div>
 
-        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border-color);">
-          <div style="font-size: 14px; font-weight: 700; margin-bottom: 8px;">➕ 添加新商品或菜品</div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <input type="text" id="new-item-name" class="input-field" style="flex: 2; min-width:120px; height: 38px; font-size: 14px; text-align: left;" placeholder="商品名(如肉包子)">
-            <input type="text" id="new-item-icon" class="input-field" style="width: 55px; height: 38px; font-size: 16px;" value="🥟" placeholder="图标">
-            <input type="number" id="new-item-price" class="input-field" style="width: 85px; height: 38px; font-size: 14px;" placeholder="单价(元)">
-            <button class="action-btn primary" style="height: 38px; padding: 0 16px;" onclick="addNewItem()">添加</button>
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border-color);">
+          <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px;">添加商品</div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <input type="text" id="new-item-name" class="input-field" style="flex: 2; min-width:110px; height: 36px; font-size: 13px; text-align: left;" placeholder="商品名">
+            <input type="text" id="new-item-icon" class="input-field" style="width: 50px; height: 36px; font-size: 15px;" value="🥟">
+            <input type="number" id="new-item-price" class="input-field" style="width: 75px; height: 36px; font-size: 13px;" placeholder="单价">
+            <button class="action-btn primary" style="height: 36px; padding: 0 14px;" onclick="addNewItem()">添加</button>
           </div>
         </div>
       </div>
     </div>
-
-    <footer>
-      老乡鸡餐券智能凑单计算器 · 鸡蛋 8元 · 大米 38元 · 咸鸭蛋 3元 · 可乐 4元<br>
-      专为 30 元倍数餐券设计 · 纯前端极速计算 · 0元自费
-    </footer>
   </div>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast">✅ 已复制到剪贴板！</div>
+  <div class="toast" id="toast">已复制</div>
 
   <script>
-    // Default Items
     const DEFAULT_ITEMS = [
       { id: 'rice', name: '大米', price: 38, icon: '🍚', unit: '袋' },
       { id: 'egg', name: '鸡蛋', price: 8, icon: '🥚', unit: '份' },
@@ -951,11 +846,7 @@
     function loadItems() {
       const saved = localStorage.getItem('lxj_calc_items');
       if (saved) {
-        try {
-          return JSON.parse(saved);
-        } catch (e) {
-          console.error(e);
-        }
+        try { return JSON.parse(saved); } catch (e) {}
       }
       return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
     }
@@ -965,12 +856,12 @@
     }
 
     function resetToDefaults() {
-      if (confirm('确认恢复默认价格（大米38元、鸡蛋8元、咸鸭蛋3元、可乐4元）？')) {
+      if (confirm('确认恢复默认商品及单价？')) {
         items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
         saveItems();
         initUI();
         runCalculation();
-        showToast('已恢复老乡鸡默认配置！');
+        showToast('已恢复默认');
       }
     }
 
@@ -983,34 +874,27 @@
       const icon = iconInput.value.trim() || '🛍️';
       const price = parseFloat(priceInput.value);
 
-      if (!name) {
-        alert('请输入商品名称！');
-        return;
-      }
-      if (isNaN(price) || price <= 0) {
-        alert('请输入有效的商品单价！');
+      if (!name || isNaN(price) || price <= 0) {
+        alert('请输入正确的名称和单价');
         return;
       }
 
-      const id = 'item_' + Date.now();
-      items.push({ id, name, price, icon, unit: '份' });
+      items.push({ id: 'item_' + Date.now(), name, price, icon, unit: '份' });
       saveItems();
-      
       nameInput.value = '';
       priceInput.value = '';
-      
       initUI();
       runCalculation();
-      showToast(`已添加：${name} ¥${price}`);
+      showToast('已添加 ' + name);
     }
 
     function deleteItem(index) {
       if (items.length <= 1) {
-        alert('请至少保留一种商品！');
+        alert('请至少保留一种商品');
         return;
       }
       const item = items[index];
-      if (confirm(`确定删除商品“${item.name}”？`)) {
+      if (confirm(`删除“${item.name}”？`)) {
         delete cart[item.id];
         items.splice(index, 1);
         saveItems();
@@ -1029,7 +913,6 @@
       updateCartDisplay();
     }
 
-    // Tab Switching
     function switchTab(tabId, el) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
@@ -1040,23 +923,16 @@
       const pane = document.getElementById(tabId);
       if (pane) pane.classList.add('active');
 
-      if (tabId === 'tab-cart') {
-        renderCart();
-      } else if (tabId === 'tab-ref') {
-        renderRefTable();
-      }
+      if (tabId === 'tab-cart') renderCart();
+      else if (tabId === 'tab-ref') renderRefTable();
     }
 
-    // Presets and Steppers
     function selectPreset(val) {
       currentTarget = val;
       document.getElementById('target-amount-input').value = val;
       document.querySelectorAll('.preset-btn').forEach(btn => {
-        if (btn.textContent.includes(`¥${val}`)) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
+        if (btn.textContent.includes(`¥${val}`)) btn.classList.add('active');
+        else btn.classList.remove('active');
       });
       runCalculation();
     }
@@ -1074,11 +950,8 @@
       currentTarget = val;
 
       document.querySelectorAll('.preset-btn').forEach(btn => {
-        if (btn.textContent.includes(`¥${val}`) && val % 30 === 0) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
+        if (btn.textContent.includes(`¥${val}`) && val % 30 === 0) btn.classList.add('active');
+        else btn.classList.remove('active');
       });
       runCalculation();
     }
@@ -1090,7 +963,6 @@
       runCalculation();
     }
 
-    // Branch-and-bound solver
     function solveCombinations(target, itemList, maxResults = 120) {
       const sorted = [...itemList].sort((a, b) => b.price - a.price);
       const n = sorted.length;
@@ -1132,18 +1004,16 @@
       if (target % 30 !== 0) {
         const lower = Math.floor(target / 30) * 30;
         const upper = Math.ceil(target / 30) * 30;
-        notMultipleNotice = `（⚠️ 提示：${target}元非30倍数，建议凑 ¥${upper} 或 ¥${lower}）`;
+        notMultipleNotice = `（非30倍数，建议 ¥${upper} 或 ¥${lower}）`;
       }
 
       const allSolutions = solveCombinations(target, items);
 
       if (allSolutions.length === 0) {
-        summary.innerHTML = `<span>面额 <b>¥${target}</b> ${notMultipleNotice}</span><span>未找到刚好凑整的组合</span>`;
+        summary.innerHTML = `<span>面额 ¥${target} ${notMultipleNotice}</span><span style="color:#ef4444;">无匹配组合</span>`;
         container.innerHTML = `
           <div class="empty-state">
-            <div class="icon">🔍</div>
-            <div style="font-weight:700; font-size:16px; margin-bottom:4px;">未找到完美刚好 ¥${target} 的搭配</div>
-            <p>建议选择 30 的倍数（如 30, 60, 90, 120），或切换到“自选计算”使用自动补齐功能！</p>
+            <div>未找到刚好凑齐 ¥${target} 的组合</div>
           </div>
         `;
         return;
@@ -1173,7 +1043,6 @@
         });
         filtered.sort((a, b) => a.totalItems - b.totalItems);
       } else {
-        // Balanced recommendation
         filtered.sort((a, b) => {
           const distinctA = a.counts.filter(c => c > 0).length;
           const distinctB = b.counts.filter(c => c > 0).length;
@@ -1183,22 +1052,19 @@
       }
 
       if (filtered.length === 0) {
-        summary.innerHTML = `<span>面额 <b>¥${target}</b></span><span>当前筛选条件下暂无组合</span>`;
+        summary.innerHTML = `<span>面额 ¥${target}</span><span>当前筛选下暂无组合</span>`;
         container.innerHTML = `
           <div class="empty-state">
-            <div class="icon">💡</div>
-            <div>该偏好下无组合，可点击“全能推荐”或“件数最少”查看所有方案</div>
+            <div>当前筛选下无结果，可切换回“推荐搭配”</div>
           </div>
         `;
         return;
       }
 
       const tickets = Math.floor(target / 30);
-      const ticketInfo = (target % 30 === 0) ? `刚好使用 ${tickets} 张券 · 自费 ¥0` : `需餐券+自费现金`;
-
       summary.innerHTML = `
-        <span>目标 <b>¥${target}</b> 共找到 <b>${allSolutions.length}</b> 种完美组合（展示前 ${Math.min(filtered.length, 30)} 种）${notMultipleNotice}</span>
-        <span style="color:var(--primary); font-weight:700;">${ticketInfo}</span>
+        <span>目标 <b>¥${target}</b> · 共 <b>${allSolutions.length}</b> 种组合 ${notMultipleNotice}</span>
+        <span style="color:var(--primary); font-weight:700;">用券 ${tickets} 张</span>
       `;
 
       let html = '';
@@ -1208,9 +1074,9 @@
         const isFirst = index === 0;
         let tag = '';
         if (isFirst) {
-          tag = '<span class="badge-tag rec">🔥 智能首选</span>';
+          tag = '<span class="badge-tag rec">推荐</span>';
         } else if (sol.totalItems === minItems) {
-          tag = '<span class="badge-tag fewest">📦 件数最少</span>';
+          tag = '<span class="badge-tag fewest">件数少</span>';
         }
 
         let itemsHtml = '';
@@ -1234,7 +1100,7 @@
           }
         });
 
-        const plainSummary = `老乡鸡凑单方案：${plainTextArr.join(' + ')} = 刚好 ¥${sol.totalPrice}（使用 ${Math.floor(sol.totalPrice / 30)} 张30元券，0元自费！）`;
+        const plainSummary = `${plainTextArr.join(' + ')} = ¥${sol.totalPrice}`;
         const solDataJson = encodeURIComponent(JSON.stringify(
           sol.items.map((it, i) => ({ id: it.id, qty: sol.counts[i] }))
         ));
@@ -1243,7 +1109,7 @@
           <div class="solution-card ${isFirst ? 'highlight' : ''}">
             <div class="solution-header">
               <div class="solution-title">
-                <span>方案 #${index + 1}</span>
+                <span>组合 ${index + 1}</span>
                 ${tag}
               </div>
               <div class="solution-price">¥${sol.totalPrice}</div>
@@ -1254,10 +1120,10 @@
             </div>
 
             <div class="solution-footer">
-              <div>共 <b>${sol.totalItems}</b> 件 · 餐券抵扣 ¥${target} · <b style="color:var(--primary);">自费 ¥0</b></div>
+              <div>共 <b>${sol.totalItems}</b> 件</div>
               <div class="solution-footer-actions">
-                <button class="action-btn" onclick="copyText('${plainSummary}')">📋 复制方案</button>
-                <button class="action-btn primary" onclick="applySolutionToCart('${solDataJson}')">🛒 装入自选</button>
+                <button class="action-btn" onclick="copyText('${plainSummary}')">复制</button>
+                <button class="action-btn primary" onclick="applySolutionToCart('${solDataJson}')">放入自选</button>
               </div>
             </div>
           </div>
@@ -1272,19 +1138,14 @@
         const list = JSON.parse(decodeURIComponent(encoded));
         cart = {};
         list.forEach(entry => {
-          if (entry.qty > 0) {
-            cart[entry.id] = entry.qty;
-          }
+          if (entry.qty > 0) cart[entry.id] = entry.qty;
         });
         renderCart();
         switchTab('tab-cart');
-        showToast('已装入收银台自选！');
-      } catch (e) {
-        console.error(e);
-      }
+        showToast('已载入');
+      } catch (e) {}
     }
 
-    // Interactive Cart Tab
     function renderCart() {
       const grid = document.getElementById('cart-items-grid');
       let html = '';
@@ -1314,11 +1175,8 @@
     function updateCartCount(id, delta) {
       const cur = cart[id] || 0;
       const next = Math.max(0, cur + delta);
-      if (next === 0) {
-        delete cart[id];
-      } else {
-        cart[id] = next;
-      }
+      if (next === 0) delete cart[id];
+      else cart[id] = next;
       const el = document.getElementById(`cart-count-${id}`);
       if (el) el.textContent = next;
       updateCartDisplay();
@@ -1327,19 +1185,14 @@
     function clearCart() {
       cart = {};
       renderCart();
-      showToast('购物车已清空');
+      showToast('已清空');
     }
 
     function updateCartDisplay() {
       let total = 0;
-      let totalCount = 0;
-
       items.forEach(item => {
         const c = cart[item.id] || 0;
-        if (c > 0) {
-          total += c * item.price;
-          totalCount += c;
-        }
+        if (c > 0) total += c * item.price;
       });
 
       const totalDisplay = document.getElementById('cart-total-display');
@@ -1351,22 +1204,17 @@
       totalDisplay.textContent = `¥${total}`;
       const usedTickets = Math.floor(total / 30);
       const ticketDeduct = usedTickets * 30;
-      ticketDisplay.textContent = `${usedTickets} 张券 (抵扣 ¥${ticketDeduct})`;
+      ticketDisplay.textContent = `${usedTickets} 张 (¥${ticketDeduct})`;
 
       if (total === 0) {
-        statusBox.innerHTML = `
-          <div style="font-size:13px; color:#94a3b8; margin-top:8px;">
-            请在下方加减商品，系统将实时计算餐券张数及自动差额补齐方案。
-          </div>
-        `;
+        statusBox.innerHTML = `<div style="font-size:12px; color:#94a3b8; margin-top:6px;">请点选下方商品数量</div>`;
         return;
       }
 
       if (total % 30 === 0) {
         statusBox.innerHTML = `
           <div class="status-alert perfect">
-            🎉 <b>完美凑整！当前刚好 ¥${total}！</b><br>
-            可直接抵扣 <b>${usedTickets} 张餐券</b>，享受 0 元免单，自费 ¥0！
+            刚好 <b>¥${total}</b>，可直接使用 <b>${usedTickets} 张券</b>
           </div>
         `;
         triggerConfetti();
@@ -1375,7 +1223,7 @@
         const gap = nextTarget - total;
         const outOfPocket = total - ticketDeduct;
 
-        const gapCombos = solveCombinations(gap, items, 6);
+        const gapCombos = solveCombinations(gap, items, 4);
 
         let combosHtml = '';
         if (gapCombos.length > 0) {
@@ -1393,8 +1241,8 @@
             const encodedAction = encodeURIComponent(JSON.stringify(addActions));
             combosHtml += `
               <div class="gap-combo-row">
-                <div>${parts.join('，')} <span style="color:#4ade80; font-weight:700;">(+¥${gap})</span></div>
-                <button class="gap-add-btn" onclick="applyGapAdd('${encodedAction}')">+ 一键补加</button>
+                <div>${parts.join('，')} <span style="color:#4ade80;">(+¥${gap})</span></div>
+                <button class="gap-add-btn" onclick="applyGapAdd('${encodedAction}')">+ 加入</button>
               </div>
             `;
           });
@@ -1402,12 +1250,12 @@
 
         statusBox.innerHTML = `
           <div class="status-alert need-more">
-            当前总价 <b>¥${total}</b>，已可抵 <b>${usedTickets}张券</b>，需自费补 <b>¥${outOfPocket}</b><br>
-            💡 距离下一档 <b>¥${nextTarget}（${usedTickets + 1}张券）</b> 还差 <b style="font-size:16px; color:#fff;">¥${gap}</b>
+            当前 ¥${total}（抵扣 ${usedTickets} 张券，余 ¥${outOfPocket}）<br>
+            差 <b>¥${gap}</b> 凑满下一档 ¥${nextTarget}
           </div>
           ${combosHtml ? `
             <div class="gap-box">
-              <div class="gap-title">⚡ 快速补齐到 ¥${nextTarget}（0元自费凑单推荐）：</div>
+              <div class="gap-title">凑整推荐：</div>
               <div class="gap-combos">${combosHtml}</div>
             </div>
           ` : ''}
@@ -1422,10 +1270,8 @@
           cart[a.id] = (cart[a.id] || 0) + a.cnt;
         });
         renderCart();
-        showToast('已补齐差额，刚好满足餐券！');
-      } catch (e) {
-        console.error(e);
-      }
+        showToast('已凑整');
+      } catch (e) {}
     }
 
     function copyCartText() {
@@ -1434,36 +1280,33 @@
       items.forEach(item => {
         const c = cart[item.id] || 0;
         if (c > 0) {
-          parts.push(`${item.name} × ${c}`);
+          parts.push(`${item.name}×${c}`);
           total += c * item.price;
         }
       });
       if (parts.length === 0) {
-        showToast('购物车还是空的哦');
+        showToast('购物车为空');
         return;
       }
       const tickets = Math.floor(total / 30);
       const rem = total % 30;
-      const text = `老乡鸡选购清单：${parts.join('，')}。总价 ¥${total}，使用 ${tickets} 张30元券${rem === 0 ? '，自费 0 元！' : `，自费 ¥${rem}`}。`;
+      const text = `选购清单：${parts.join('，')}。总计 ¥${total}，用 ${tickets} 张券${rem === 0 ? '' : `，余 ¥${rem}`}。`;
       copyText(text);
     }
 
-    // Quick Reference Table
     function renderRefTable() {
       const tbody = document.getElementById('ref-table-body');
       const amounts = [30, 60, 90, 120, 150, 180, 210, 240];
       let html = '';
 
       amounts.forEach(amt => {
-        const sols = solveCombinations(amt, items, 15);
+        const sols = solveCombinations(amt, items, 10);
         if (sols.length > 0) {
           sols.sort((a, b) => a.totalItems - b.totalItems);
           const best = sols[0];
           const parts = [];
           best.items.forEach((it, idx) => {
-            if (best.counts[idx] > 0) {
-              parts.push(`${it.name}×${best.counts[idx]}`);
-            }
+            if (best.counts[idx] > 0) parts.push(`${it.name}×${best.counts[idx]}`);
           });
           const solDataJson = encodeURIComponent(JSON.stringify(
             best.items.map((it, i) => ({ id: it.id, qty: best.counts[i] }))
@@ -1473,12 +1316,12 @@
             <tr>
               <td>
                 <span class="ref-badge">¥${amt}</span>
-                <span style="color:var(--text-muted); font-size:11px;">(${amt / 30}张券)</span>
+                <span style="color:var(--text-muted); font-size:11px;">(${amt / 30}张)</span>
               </td>
               <td><b>${parts.join(' + ')}</b></td>
               <td>${best.totalItems} 件</td>
               <td>
-                <button class="action-btn" style="padding:2px 8px;" onclick="applySolutionToCart('${solDataJson}')">选购</button>
+                <button class="action-btn" style="padding:2px 7px;" onclick="applySolutionToCart('${solDataJson}')">选购</button>
               </td>
             </tr>
           `;
@@ -1487,7 +1330,6 @@
       tbody.innerHTML = html;
     }
 
-    // Settings UI
     function renderSettings() {
       const container = document.getElementById('settings-items-list');
       let html = '';
@@ -1495,14 +1337,14 @@
         html += `
           <div class="setting-item">
             <div class="setting-info">
-              <span style="font-size:22px;">${item.icon}</span>
+              <span style="font-size:20px;">${item.icon}</span>
               <div>
-                <div style="font-weight:700;">${item.name}</div>
-                <div style="font-size:12px; color:var(--text-muted);">单位：${item.unit || '份'}</div>
+                <div style="font-weight:700; font-size:13.5px;">${item.name}</div>
+                <div style="font-size:11.5px; color:var(--text-muted);">单位：${item.unit || '份'}</div>
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span style="font-weight:700;">¥</span>
+              <span style="font-weight:700; font-size:13px;">¥</span>
               <input type="number" class="setting-input" value="${item.price}" step="0.5" min="0.1" onchange="updateItemPrice(${index}, this.value)">
               <button class="action-btn" style="color:#ef4444; border-color:#fecaca;" onclick="deleteItem(${index})">删除</button>
             </div>
@@ -1531,13 +1373,13 @@
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
+      setTimeout(() => toast.classList.remove('show'), 1800);
     }
 
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          showToast('✅ 方案已复制到剪贴板！');
+          showToast('已复制');
         }).catch(() => fallbackCopy(text));
       } else {
         fallbackCopy(text);
@@ -1551,10 +1393,9 @@
       input.select();
       document.execCommand('copy');
       document.body.removeChild(input);
-      showToast('✅ 方案已复制到剪贴板！');
+      showToast('已复制');
     }
 
-    // Confetti Animation
     function triggerConfetti() {
       const canvas = document.getElementById('confetti-canvas');
       if (!canvas) return;
@@ -1563,15 +1404,15 @@
       canvas.height = window.innerHeight;
 
       const particles = [];
-      const colors = ['#22c55e', '#38bdf8', '#f59e0b', '#ec4899', '#a855f7'];
+      const colors = ['#22c55e', '#38bdf8', '#f59e0b', '#ec4899'];
 
-      for (let i = 0; i < 60; i++) {
+      for (let i = 0; i < 45; i++) {
         particles.push({
           x: canvas.width / 2,
           y: canvas.height / 3,
-          r: Math.random() * 6 + 4,
-          dx: (Math.random() - 0.5) * 12,
-          dy: (Math.random() - 0.8) * 14,
+          r: Math.random() * 5 + 3,
+          dx: (Math.random() - 0.5) * 10,
+          dy: (Math.random() - 0.8) * 12,
           color: colors[Math.floor(Math.random() * colors.length)],
           tilt: Math.random() * 10,
           tiltAngle: 0,
@@ -1588,7 +1429,7 @@
           p.y += p.dy;
           p.dy += 0.35;
           p.tiltAngle += p.tiltAngleInc;
-          p.tilt = Math.sin(p.tiltAngle) * 12;
+          p.tilt = Math.sin(p.tiltAngle) * 10;
 
           if (p.y < canvas.height) {
             alive = true;
@@ -1602,7 +1443,7 @@
         });
 
         frame++;
-        if (alive && frame < 100) {
+        if (alive && frame < 80) {
           requestAnimationFrame(animate);
         } else {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
